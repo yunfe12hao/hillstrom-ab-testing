@@ -226,8 +226,8 @@ other) licence added, lesson screenshots in the notebooks published together wit
 | Repository | <https://github.com/yunfe12hao/hillstrom-ab-testing> |
 | Owner / visibility | `yunfe12hao` / **public** (API `private=false`, `visibility=public`; page readable without sign-in) |
 | Branch / default branch | `main` / `main` |
-| Published commit | `6b9473a96f50cb8fc87c56a82ac388d36dda5fe2` ("Complete Hillstrom experiment analysis and delivery") |
-| Local HEAD vs remote | identical (`git ls-remote origin` → `6b9473a9…` for `refs/heads/main`) |
+| Published commits | `6b9473a96f50cb8fc87c56a82ac388d36dda5fe2` (delivery) followed by small follow-up commits that record the verification itself |
+| Local HEAD vs remote | identical after every push (`git ls-remote origin` compared with `git rev-parse HEAD`; branch tip is the last commit that touched this report) |
 | Files published | 34 blobs; `data/hillstrom.csv` absent (API tree check `csv_present=False`) |
 | Excluded via `.gitignore` | `data/hillstrom.csv`, `.venv-verify/`, `__pycache__/`, `*.egg-info/`, `.pytest_cache/`, `notebooks/verified_*.ipynb` |
 | Execution date | 2026-12-12 |
