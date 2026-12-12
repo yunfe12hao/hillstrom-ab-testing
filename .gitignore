@@ -1,0 +1,27 @@
+# Environments
+.venv/
+.venv-verify/
+.venv-verify*/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets / local config
+.env
+.env.*
+
+# Raw data is not redistributed by default (see data/README.md)
+/data/*.csv
+/data/*.csv.gz
+!/data/README.md
+
+# Temporary notebook execution copies and local logs
+/notebooks/verified_*.ipynb
+*.log
