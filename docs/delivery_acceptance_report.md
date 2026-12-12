@@ -185,7 +185,7 @@ The bootstrap mean/bias values carry simulation error at B = 5,000 and are not u
 | A08 | **PASS** | `figures/` contains the six required PNGs plus `profit_sensitivity_heatmap.png`, all 300 dpi, 127 KB–327 KB, visually inspected (units, CI, zero line, assumption labels, colour-blind palette); written by `fig.savefig` in the executed cells | None |
 | A09 | **PASS** | `README.md` (English default, links `README.zh-CN.md`) and `README.zh-CN.md` (links back); the same nine effects, CIs, pp/USD units, SRM/SMD, bootstrap, power, HTE, profit and policy numbers in both; reproducible install/execute commands in both; figure links are relative `figures/*.png` paths | None |
 | A10 | **PASS** | `docs/project_report.md`: Executive Summary + RQ1–RQ6, evidence-grade table (allowed vs forbidden claims), limitations (internal/external validity, low conversion, no ID, economic assumptions, selection optimism), next-experiment design, reproducibility and references | None |
-| A11 | **PASS (local) / BLOCKED (publication)** | Local: no credentials, tokens, absolute paths, usernames or row-level customer records in the publishable files (scans below); raw CSV excluded by `.gitignore`; provenance and licence position recorded in `data/README.md`; no Git history exists yet, so no historical leak. Remote: **no repository created, nothing pushed** — awaiting explicit approval | Awaiting the user's approval of repository name, account, visibility, branch and file scope before any `git init`/commit/push |
+| A11 | **PASS** | Local: no credentials, tokens, absolute paths, usernames or row-level customer records in the publishable files (scans below); raw CSV excluded by `.gitignore`; provenance and licence position recorded in `data/README.md`; no pre-existing Git history to leak. Publication: approved on 2026-12-12 (public, no licence, screenshots included); repo <https://github.com/yunfe12hao/hillstrom-ab-testing>, branch `main`, commit `6b9473a9…`, 34 files, `csv_present=False`; README figures, Chinese README, notebook preview and report all verified on the remote (§7) | None |
 | A12 | **PASS** | No new modules, no new algorithms, no changed analysis definitions; `src/` and `tests/` untouched; statistical parameters identical; conclusions stated with their evidence limits; empty/placeholder files filled rather than replaced with a different project | None |
 
 **Security scans performed (A11 local part)**
@@ -203,23 +203,48 @@ The bootstrap mean/bias values carry simulation error at B = 5,000 and are not u
 
 ## 6. Known limitations and blockers
 
-1. **Publication is blocked pending approval** (A11 remote part). No `git init`, commit, tag, remote, release or
-   push has been performed. The directory is not a Git repository.
-2. **Code licence not chosen.** No `LICENSE` was added; the original release page has no explicit data licence, so
-   the CSV stays local and only aggregate results are publishable. Adding a code licence (e.g. MIT) is the user's
-   decision.
-3. **Deprecation warnings** (`verify_integrity`) are left in place because changing them is not required for the
+1. **Code licence not chosen** (the repository owner's decision on 2026-12-12: no MIT/other `LICENSE`). The
+   original release page has no explicit data licence, so the CSV stays local and only aggregate results are
+   published. No licence is granted for the code or the data by this repository.
+2. **Deprecation warnings** (`verify_integrity`) are left in place because changing them is not required for the
    analysis and the guide forbids unnecessary refactors; they will need attention on the next major pandas release.
-4. **Notebook size**: 0.31–0.80 MB each, largely due to embedded screenshots and figures. Acceptable for GitHub,
+3. **Notebook size**: 0.31–0.80 MB each, largely due to embedded screenshots and figures. Acceptable for GitHub,
    but worth knowing if a follow-up asks for smaller diffs.
-5. **Kernel name in notebook metadata** remains the generic `python3`, so readers pick their own kernel; the
+4. **Kernel name in notebook metadata** remains the generic `python3`, so readers pick their own kernel; the
    verified execution used `hillstrom-delivery-verify` (documented in §3.3 and in the READMEs' commands).
+5. **Four pre-existing whitespace warnings** (`git diff --check`) remain in `src/hillstrom/heterogeneity.py`,
+   `src/hillstrom/inference.py` and `tests/test_heterogeneity.py`. They belong to the original author's code and
+   were left untouched on purpose; they are not introduced by this delivery.
 
-## 7. Publication readiness and approval
+## 7. Publication record and approval
 
-- **Approved destination:** none yet (pending).
-- **Proposed (not executed):** account `yunfe12hao`, repository `hillstrom-ab-testing`, branch `main`,
-  visibility to be confirmed by the user, single commit with the reviewed files.
-- **Exclusion review:** `data/hillstrom.csv`, `.venv-verify/`, `__pycache__/`, `*.egg-info/`, `.pytest_cache/`,
-  `notebooks/verified_*.ipynb` — all excluded via `.gitignore`.
-- **Remote verification:** NOT RUN — no remote exists and no write operations were authorised.
+**Approval received** on 2026-12-12: repository name `hillstrom-ab-testing`, visibility **public**, **no MIT** (or
+other) licence added, lesson screenshots in the notebooks published together with them.
+
+| Item | Actual value |
+|---|---|
+| Repository | <https://github.com/yunfe12hao/hillstrom-ab-testing> |
+| Owner / visibility | `yunfe12hao` / **public** (API `private=false`, `visibility=public`; page readable without sign-in) |
+| Branch / default branch | `main` / `main` |
+| Published commit | `6b9473a96f50cb8fc87c56a82ac388d36dda5fe2` ("Complete Hillstrom experiment analysis and delivery") |
+| Local HEAD vs remote | identical (`git ls-remote origin` → `6b9473a9…` for `refs/heads/main`) |
+| Files published | 34 blobs; `data/hillstrom.csv` absent (API tree check `csv_present=False`) |
+| Excluded via `.gitignore` | `data/hillstrom.csv`, `.venv-verify/`, `__pycache__/`, `*.egg-info/`, `.pytest_cache/`, `notebooks/verified_*.ipynb` |
+| Execution date | 2026-12-12 |
+
+**Remote verification performed (2026-12-12)**
+
+- Repository page loads over HTTPS and renders `README.md`; all six embedded figures resolve with real intrinsic
+  sizes (`covariate_balance.png` 2968×2368, `treatment_effects.png` 4472×1484, `bootstrap_distribution.png`
+  4770×1425, `power_curves.png` 2970×1768, `heterogeneous_effects.png` 3872×1238, `profit_sensitivity.png`
+  2669×1468) — no broken image links.
+- `README.zh-CN.md` renders with its Chinese text intact and its `[English](README.md)` back-link; the English
+  page carries `[简体中文](README.zh-CN.md)`.
+- `notebooks/02_treatment_effects.ipynb` opens in GitHub's notebook preview: the Preview tab is active, cell
+  sources carry `In [n]:` execution prompts and saved outputs render (e.g. the 9-row outcome summary table with
+  `N`, `Mean`, `Std`, `Total` and the `(9, 6)` shape print). No error outputs are displayed.
+- `docs/project_report.md` renders (Chinese body with the English Executive Summary).
+- Repo API: `private=false`, `default_branch=main`, 34 files, no `.csv` in the tree.
+- No release, tag, wiki, Pages or extra branch was created; no visibility change was made after creation.
+
+**Status of A11:** PASS (local security review + approved publication + remote verification).
